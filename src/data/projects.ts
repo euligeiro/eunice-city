@@ -5,13 +5,17 @@ import { but1Projects } from './projects/but1';
 import { but2Projects } from './projects/but2';
 import { but3Projects } from './projects/but3';
 import { personalProjects } from './projects/personal';
+import { projectDetails } from './project-details';
 
 export const projects: Project[] = [
   ...personalProjects,
   ...but3Projects,
   ...but2Projects,
   ...but1Projects,
-];
+].map((project) => ({
+  ...project,
+  ...projectDetails[project.id],
+}));
 
 export function getProjectById(id: string) {
   return projects.find((project) => project.id === id);
